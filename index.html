@@ -1,8 +1,70 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Lab1</title></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student Admission Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><h1>Project Header</h1></header>
-<footer><p>Project Footer</p></footer>
+  <main class="container">
+    <h1>Student Admission Form</h1>
+
+    <form id="admissionForm" novalidate>
+      <div class="field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" type="text" placeholder="Enter full name" required autofocus><small class="error" aria-live="polite"></small></div>
+
+      <div class="field"><label for="fatherName">Father's Name</label><input id="fatherName" name="fatherName" type="text" placeholder="Enter father's name" required><small class="error" aria-live="polite"></small></div>
+
+      <div class="field"><label for="dob">Date of Birth</label><input id="dob" name="dob" type="date" required><small class="error" aria-live="polite"></small></div>
+
+      <div class="field">
+        <label>Gender</label>
+        <div class="radios">
+          <label><input type="radio" name="gender" value="Male" required> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <small class="error" aria-live="polite"></small>
+      </div>
+
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="name@example.com" required><small class="error" aria-live="polite"></small></div>
+
+      <div class="field"><label for="mobile">Mobile Number</label><input id="mobile" name="mobile" type="tel" placeholder="10-digit mobile" pattern="\d{10}" required><small class="error" aria-live="polite"></small></div>
+
+      <div class="field"><label for="aadhaar">Aadhaar / ID Number</label><input id="aadhaar" name="aadhaar" type="text" placeholder="ID number" required><small class="error" aria-live="polite"></small></div>
+
+      <div class="field full"><label for="address">Permanent Address</label><textarea id="address" name="address" placeholder="Enter full permanent address" rows="4" required></textarea><small class="error" aria-live="polite"></small></div>
+
+      <div class="field"><label for="tenth">10th %</label><input id="tenth" name="tenth" type="number" min="0" max="100" step="0.01" placeholder="e.g., 85.5" required><small class="error" aria-live="polite"></small></div>
+
+      <div class="field"><label for="twelfth">12th %</label><input id="twelfth" name="twelfth" type="number" min="0" max="100" step="0.01" placeholder="e.g., 88.0" required><small class="error" aria-live="polite"></small></div>
+
+      <div class="field"><label for="course">Course Applied For</label><select id="course" name="course" required>
+        <option value="">Select a course</option>
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="EEE">EEE</option>
+        <option value="MECH">MECH</option>
+        <option value="CIVIL">CIVIL</option>
+      </select><small class="error" aria-live="polite"></small></div>
+
+      <div class="field"><label for="photo">Photo (image files)</label><input id="photo" name="photo" type="file" accept="image/*" required><small class="error" aria-live="polite"></small></div>
+
+      <div class="field full declaration"><label><input id="declaration" name="declaration" type="checkbox" required> I hereby declare that the above information is true and correct.</label><small class="error" aria-live="polite"></small></div>
+
+      <div class="field full buttons">
+        <button type="submit" id="submitBtn" class="btn primary">Submit</button>
+        <button type="reset" id="resetBtn" class="btn">Reset</button>
+      </div>
+    </form>
+
+    <section id="summary" class="summary" hidden>
+      <h2>Submission Summary</h2>
+      <div id="summaryCard" class="card"></div>
+      <button id="editBtn" class="btn">Edit</button>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
